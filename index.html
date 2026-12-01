@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova — Utiles Informatiques Premium</title>
+<meta name="description" content="TechNova, votre boutique en ligne d'utiles informatiques premium : ordinateurs portables, périphériques, écrans, audio et stockage.">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070b14;
+    --panel:#0d1424;
+    --panel-2:#111a2e;
+    --line:rgba(255,255,255,.08);
+    --txt:#e8edf7;
+    --muted:#8b96ad;
+    --c1:#22d3ee;
+    --c2:#8b5cf6;
+  }
+  *{scroll-behavior:smooth}
+  html,body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif}
+  .font-display{font-family:'Sora',sans-serif}
+  ::selection{background:rgba(34,211,238,.35)}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:#0a0f1c}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#22d3ee,#8b5cf6);border-radius:8px}
+
+  .grad-text{background:linear-gradient(92deg,#22d3ee 0%,#818cf8 50%,#c084fc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .grad-border{position:relative}
+  .grad-border::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(34,211,238,.5),rgba(139,92,246,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+
+  .glass{background:rgba(13,20,36,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .card{background:linear-gradient(160deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:1.25rem;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s}
+  .card:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.35);box-shadow:0 24px 60px -20px rgba(34,211,238,.25)}
+
+  .btn-primary{background:linear-gradient(92deg,#06b6d4,#7c3aed);color:#fff;font-weight:600;border-radius:999px;padding:.9rem 2rem;transition:.3s;box-shadow:0 10px 30px -10px rgba(99,102,241,.7)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 40px -10px rgba(99,102,241,.85);filter:brightness(1.08)}
+  .btn-ghost{border:1px solid var(--line);border-radius:999px;padding:.9rem 2rem;font-weight:600;color:var(--txt);transition:.3s;background:rgba(255,255,255,.03)}
+  .btn-ghost:hover{border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.08)}
+
+  /* Orbes animés du hero */
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:float 14s ease-in-out infinite;pointer-events:none}
+  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.15)}}
+
+  /* Marquee marques */
+  .marquee{overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .marquee-track{display:flex;gap:4rem;width:max-content;animation:scrollX 28s linear infinite}
+  @keyframes scrollX{to{transform:translateX(-50%)}}
+
+  /* Révélations au scroll */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+  /* Filtres produits */
+  .filter-btn{border:1px solid var(--line);border-radius:999px;padding:.5rem 1.25rem;font-size:.85rem;font-weight:600;color:var(--muted);transition:.3s;background:rgba(255,255,255,.02)}
+  .filter-btn:hover{color:var(--txt);border-color:rgba(34,211,238,.4)}
+  .filter-btn.active{background:linear-gradient(92deg,#06b6d4,#7c3aed);color:#fff;border-color:transparent;box-shadow:0 8px 22px -8px rgba(99,102,241,.8)}
+
+  .product-img{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  .card:hover .product-img{transform:scale(1.08)}
+  .product-hide{display:none}
+
+  .badge{position:absolute;top:.9rem;left:.9rem;z-index:2;font-size:.7rem;font-weight:700;letter-spacing:.06em;padding:.35rem .8rem;border-radius:999px;text-transform:uppercase}
+  .badge-hot{background:linear-gradient(92deg,#f59e0b,#ef4444);color:#fff}
+  .badge-new{background:linear-gradient(92deg,#22d3ee,#8b5cf6);color:#fff}
+  .badge-promo{background:linear-gradient(92deg,#10b981,#22d3ee);color:#04222b}
+
+  .nav-link{position:relative;color:var(--muted);font-weight:500;font-size:.92rem;transition:.3s;padding:.25rem 0}
+  .nav-link::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;border-radius:2px;background:linear-gradient(92deg,#22d3ee,#8b5cf6);transition:width .3s}
+  .nav-link:hover{color:#fff}
+  .nav-link:hover::after{width:100%}
+
+  #header.scrolled{background:rgba(7,11,20,.85);border-bottom:1px solid var(--line);box-shadow:0 12px 40px -18px rgba(0,0,0,.8)}
+
+  .pop{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+  @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.45)}100%{transform:scale(1)}}
+
+  /* Toast */
+  #toast{position:fixed;bottom:1.6rem;left:50%;transform:translate(-50%,120px);z-index:90;transition:transform .5s cubic-bezier(.2,.8,.2,1);opacity:0}
+  #toast.show{transform:translate(-50%,0);opacity:1}
+
+  /* Panier drawer */
+  #cartDrawer{transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  #cartDrawer.open{transform:translateX(0)}
+  #overlay{opacity:0;pointer-events:none;transition:opacity .4s}
+  #overlay.show{opacity:1;pointer-events:auto}
+
+  /* Témoignages */
+  .t-slide{transition:opacity .6s ease,transform .6s ease;position:absolute;inset:0;opacity:0;transform:translateX(40px);pointer-events:none}
+  .t-slide.active{opacity:1;transform:translateX(0);pointer-events:auto;position:relative}
+  .t-dot{width:9px;height:9px;border-radius:99px;background:rgba(255,255,255,.18);transition:.3s;cursor:pointer}
+  .t-dot.active{width:30px;background:linear-gradient(92deg,#22d3ee,#8b5cf6)}
+
+  .back-top{position:fixed;right:1.4rem;bottom:1.4rem;z-index:70;opacity:0;pointer-events:none;transition:.4s;transform:translateY(16px)}
+  .back-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+
+  .grid-bg{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px}
+
+  input,textarea{outline:none}
+  .field{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:.9rem;padding:.85rem 1.1rem;width:100%;color:var(--txt);transition:.3s}
+  .field:focus{border-color:rgba(34,211,238,.6);background:rgba(34,211,238,.05);box-shadow:0 0 0 4px rgba(34,211,238,.1)}
+  .field::placeholder{color:#5b6579}
+
+  /* Utilitaires personnalisés (compatibles Tailwind v4) */
+  .text-\[--muted\]{color:var(--muted)}
+  .cart-item{border-radius:1rem}
+  .btn-sm{padding:.6rem 1.4rem;font-size:.875rem}
+
+  @media (max-width:768px){ .orb{filter:blur(60px)} }
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="flex items-center justify-between h-[74px]">
+      <!-- Logo -->
+      <a href="#accueil" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-violet-600 flex items-center justify-center font-display text-white text-lg font-bold shadow-lg shadow-cyan-500/30 group-hover:rotate-6 transition-transform">T</div>
+        <div class="font-display font-bold text-xl tracking-tight">Tech<span class="grad-text">Nova</span></div>
+      </a>
+
+      <!-- Nav desktop -->
+      <nav class="hidden lg:flex items-center gap-8">
+        <a href="#accueil" class="nav-link">Accueil</a>
+        <a href="#categories" class="nav-link">Catégories</a>
+        <a href="#boutique" class="nav-link">Boutique</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#avis" class="nav-link">Avis</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="cartBtn" class="relative w-11 h-11 rounded-full border border-white/10 bg-white/5 flex items-center justify-center hover:border-cyan-400/50 hover:bg-cyan-400/10 transition-all" aria-label="Panier">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span id="cartCount" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-gradient-to-r from-cyan-400 to-violet-500 text-[11px] font-bold text-white flex items-center justify-center">0</span>
+        </button>
+        <a href="#boutique" class="hidden md:inline-flex btn-primary btn-sm">Acheter</a>
+        <button id="burger" class="lg:hidden w-11 h-11 rounded-full border border-white/10 bg-white/5 flex items-center justify-center" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu mobile -->
+  <div id="mobileMenu" class="lg:hidden hidden glass border-t border-white/10">
+    <nav class="flex flex-col px-6 py-5 gap-4">
+      <a href="#accueil" class="nav-link mobile-link">Accueil</a>
+      <a href="#categories" class="nav-link mobile-link">Catégories</a>
+      <a href="#boutique" class="nav-link mobile-link">Boutique</a>
+      <a href="#services" class="nav-link mobile-link">Services</a>
+      <a href="#avis" class="nav-link mobile-link">Avis</a>
+      <a href="#contact" class="nav-link mobile-link">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="accueil" class="relative min-h-screen flex items-center grid-bg overflow-hidden pt-[74px]">
+  <div class="orb w-[480px] h-[480px] bg-cyan-500/40 -top-32 -left-32"></div>
+  <div class="orb w-[520px] h-[520px] bg-violet-600/40 top-1/3 -right-40" style="animation-delay:-5s"></div>
+  <div class="orb w-[300px] h-[300px] bg-indigo-500/30 bottom-0 left-1/3" style="animation-delay:-9s"></div>
+
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 relative z-10 w-full">
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+      <div>
+        <div class="reveal inline-flex items-center gap-2 border border-white/10 bg-white/5 rounded-full px-4 py-2 text-sm text-cyan-300 mb-7">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+          Nouveautés 2026 disponibles
+        </div>
+        <h1 class="reveal d1 font-display font-extrabold text-[2.6rem] sm:text-6xl leading-[1.08] tracking-tight mb-6">
+          Les utiles informatiques <span class="grad-text">haut de gamme</span> pour pros & passionnés
+        </h1>
+        <p class="reveal d2 text-lg text-[--muted] mb-9 max-w-xl leading-relaxed">
+          Ordinateurs portables, périphériques, écrans, audio et stockage : tout l'équipement informatique premium, sélectionné avec soin et livré en 24h.
+        </p>
+        <div class="reveal d3 flex flex-wrap gap-4 mb-12">
+          <a href="#boutique" class="btn-primary">Découvrir la boutique
+            <span class="inline-block ml-1">→</span></a>
+          <a href="#categories" class="btn-ghost">Voir les catégories</a>
+        </div>
+        <div class="reveal d4 grid grid-cols-3 gap-6 max-w-md">
+          <div><div class="font-display font-bold text-3xl grad-text" data-count="1250">0</div><div class="text-sm text-[--muted] mt-1">Produits premium</div></div>
+          <div><div class="font-display font-bold text-3xl grad-text" data-count="9800">0</div><div class="text-sm text-[--muted] mt-1">Clients satisfaits</div></div>
+          <div><div class="font-display font-bold text-3xl grad-text" data-count="24">0</div><div class="text-sm text-[--muted] mt-1">Livraison (heures)</div></div>
+        </div>
+      </div>
+
+      <div class="reveal d2 relative">
+        <div class="grad-border rounded-3xl overflow-hidden shadow-2xl shadow-violet-500/20">
+          <img src="https://images.pexels.com/photos/10352379/pexels-photo-10352379.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Ordinateur portable premium" class="w-full h-[420px] object-cover" loading="eager">
+        </div>
+        <!-- flottants -->
+        <div class="absolute -left-4 sm:-left-8 top-8 glass border border-white/10 rounded-2xl px-4 py-3 shadow-xl animate-bounce" style="animation-duration:3.5s">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-400/20 flex items-center justify-center text-emerald-300">✓</div>
+            <div><div class="text-sm font-semibold">Garantie 2 ans</div><div class="text-xs text-[--muted]">sur chaque produit</div></div>
+          </div>
+        </div>
+        <div class="absolute -right-3 sm:-right-6 bottom-10 glass border border-white/10 rounded-2xl px-4 py-3 shadow-xl animate-bounce" style="animation-duration:4.2s;animation-delay:.6s">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-cyan-400/20 flex items-center justify-center text-cyan-300">⚡</div>
+            <div><div class="text-sm font-semibold">Livraison 24h</div><div class="text-xs text-[--muted]">partout en France</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ MARQUEE MARQUES ══════════════ -->
+<section class="border-y border-white/5 py-8 bg-[#0a0f1c]">
+  <div class="marquee">
+    <div class="marquee-track font-display font-semibold text-xl text-white/25">
+      <span>⌨ LOGITECH</span><span>🖥 SAMSUNG</span><span>🎧 SONY</span><span>💾 SAMSUNG</span><span>🖱 RAZER</span><span>🔌 ANKER</span><span>📱 APPLE</span><span>💻 ASUS</span><span>🖨 HP</span><span>🔊 JBL</span>
+      <span>⌨ LOGITECH</span><span>🖥 SAMSUNG</span><span>🎧 SONY</span><span>💾 SAMSUNG</span><span>🖱 RAZER</span><span>🔌 ANKER</span><span>📱 APPLE</span><span>💻 ASUS</span><span>🖨 HP</span><span>🔊 JBL</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CATÉGORIES ══════════════ -->
+<section id="categories" class="py-24 relative">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="text-center mb-14">
+      <div class="reveal text-cyan-400 font-semibold text-sm tracking-[.2em] uppercase mb-3">Catalogue</div>
+      <h2 class="reveal d1 font-display font-bold text-3xl sm:text-5xl tracking-tight">Explorez nos <span class="grad-text">catégories</span></h2>
+      <p class="reveal d2 text-[--muted] mt-4 max-w-2xl mx-auto">Six univers materiels pensée pour le bureau, le gaming et les créateurs.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <a href="#boutique" data-cat-link="portables" class="card reveal cat-card p-7 block">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400/20 to-cyan-400/5 border border-cyan-400/20 flex items-center justify-center text-2xl mb-5">💻</div>
+        <h3 class="font-display font-bold text-xl mb-2">Ordinateurs portables</h3>
+        <p class="text-[--muted] text-sm leading-relaxed">UltraBooks, stations mobiles et machines performantes pour tous les usages.</p>
+        <div class="mt-5 text-cyan-400 text-sm font-semibold">Explorer →</div>
+      </a>
+      <a href="#boutique" data-cat-link="peripheriques" class="card reveal d1 cat-card p-7 block">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500/20 to-violet-500/5 border border-violet-500/20 flex items-center justify-center text-2xl mb-5">⌨️</div>
+        <h3 class="font-display font-bold text-xl mb-2">Périphériques</h3>
+        <p class="text-[--muted] text-sm leading-relaxed">Claviers mécaniques, claviers sans-fil et accessoires de frappe premium.</p>
+        <div class="mt-5 text-violet-400 text-sm font-semibold">Explorer →</div>
+      </a>
+      <a href="#boutique" data-cat-link="ecrans" class="card reveal d2 cat-card p-7 block">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-400/20 to-indigo-400/5 border border-indigo-400/20 flex items-center justify-center text-2xl mb-5">🖥️</div>
+        <h3 class="font-display font-bold text-xl mb-2">Écrans & Stations</h3>
+        <p class="text-[--muted] text-sm leading-relaxed">Écrans incurvés, moniteurs QHD et stations de travail double écran.</p>
+        <div class="mt-5 text-indigo-400 text-sm font-semibold">Explorer →</div>
+      </a>
+      <a href="#boutique" data-cat-link="audio" class="card reveal cat-card p-7 block">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400/20 to-emerald-400/5 border border-emerald-400/20 flex items-center justify-center text-2xl mb-5">🎧</div>
+        <h3 class="font-display font-bold text-xl mb-2">Audio</h3>
+        <p class="text-[--muted] text-sm leading-relaxed">Casques sans-fil à réduction de bruit et modèles studio pour les audiophiles.</p>
+        <div class="mt-5 text-emerald-400 text-sm font-semibold">Explorer →</div>
+      </a>
+      <a href="#boutique" data-cat-link="stockage" class="card reveal d1 cat-card p-7 block">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400/20 to-amber-400/5 border border-amber-400/20 flex items-center justify-center text-2xl mb-5">💾</div>
+        <h3 class="font-display font-bold text-xl mb-2">Stockage</h3>
+        <p class="text-[--muted] text-sm leading-relaxed">SSD portables ultra-rapides et clés USB haute capacité pour vos données.</p>
+        <div class="mt-5 text-amber-400 text-sm font-semibold">Explorer →</div>
+      </a>
+      <a href="#boutique" data-cat-link="bureaux" class="card reveal d2 cat-card p-7 block">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-400/20 to-rose-400/5 border border-rose-400/20 flex items-center justify-center text-2xl mb-5">🖨️</div>
+        <h3 class="font-display font-bold text-xl mb-2">Bureaux & PC fixes</h3>
+        <p class="text-[--muted] text-sm leading-relaxed">PC de bureau créateurs et configurations complètes prêts à l'emploi.</p>
+        <div class="mt-5 text-rose-400 text-sm font-semibold">Explorer →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ BOUTIQUE ══════════════ -->
+<section id="boutique" class="py-24 bg-[#0a0f1c] border-y border-white/5 relative overflow-hidden">
+  <div class="orb w-[400px] h-[400px] bg-violet-600/25 top-20 -left-40"></div>
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+      <div>
+        <div class="reveal text-cyan-400 font-semibold text-sm tracking-[.2em] uppercase mb-3">Nos produits</div>
+        <h2 class="reveal d1 font-display font-bold text-3xl sm:text-5xl tracking-tight">La <span class="grad-text">boutique</span></h2>
+      </div>
+      <div class="reveal d2 flex flex-wrap gap-3" id="filters">
+        <button class="filter-btn active" data-filter="tous">Tous</button>
+        <button class="filter-btn" data-filter="portables">Portables</button>
+        <button class="filter-btn" data-filter="peripheriques">Périphériques</button>
+        <button class="filter-btn" data-filter="ecrans">Écrans</button>
+        <button class="filter-btn" data-filter="audio">Audio</button>
+        <button class="filter-btn" data-filter="stockage">Stockage</button>
+        <button class="filter-btn" data-filter="bureaux">Bureaux</button>
+      </div>
+    </div>
+
+    <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"><!-- injecté par JS --></div>
+
+    <p id="emptyMsg" class="hidden text-center text-[--muted] py-16">Aucun produit dans cette catégorie pour le moment.</p>
+  </div>
+</section>
+
+<!-- ══════════════ SERVICES ══════════════ -->
+<section id="services" class="py-24">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="text-center mb-14">
+      <div class="reveal text-cyan-400 font-semibold text-sm tracking-[.2em] uppercase mb-3">Pourquoi TechNova</div>
+      <h2 class="reveal d1 font-display font-bold text-3xl sm:text-5xl tracking-tight">Un service <span class="grad-text">premium</span>, sans compromis</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="card reveal p-7">
+        <div class="text-3xl mb-4">🚚</div>
+        <h3 class="font-display font-bold text-lg mb-2">Livraison 24h offerte</h3>
+        <p class="text-[--muted] text-sm leading-relaxed">Expédition le jour même pour toute commande passée avant 15h, partout en France.</p>
+      </div>
+      <div class="card reveal d1 p-7">
+        <div class="text-3xl mb-4">🛡️</div>
+        <h3 class="font-display font-bold text-lg mb-2">Garantie 2 ans</h3>
+        <p class="text-[--muted] text-sm leading-relaxed">Chaque produit est couvert 24 mois, avec remplacement immédiat en cas de défaut.</p>
+      </div>
+      <div class="card reveal d2 p-7">
+        <div class="text-3xl mb-4">💬</div>
+        <h3 class="font-display font-bold text-lg mb-2">Support expert 7j/7</h3>
+        <p class="text-[--muted] text-sm leading-relaxed">Nos techniciens vous accompagnent par chat, téléphone ou visio, 7 jours sur 7.</p>
+      </div>
+      <div class="card reveal d3 p-7">
+        <div class="text-3xl mb-4">↩️</div>
+        <h3 class="font-display font-bold text-lg mb-2">Retour 30 jours</h3>
+        <p class="text-[--muted] text-sm leading-relaxed">Satisfait ou remboursé : renvoi gratuit et sans justification sous 30 jours.</p>
+      </div>
+    </div>
+
+    <!-- Bandeau stats -->
+    <div class="reveal mt-16 grad-border rounded-3xl bg-gradient-to-r from-[#0d1424] to-[#131c33] p-10 sm:p-12">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <div><div class="font-display font-extrabold text-4xl grad-text" data-count="1250">0</div><div class="text-sm text-[--muted] mt-2">Références en stock</div></div>
+        <div><div class="font-display font-extrabold text-4xl grad-text" data-count="9800">0</div><div class="text-sm text-[--muted] mt-2">Clients fidèles</div></div>
+        <div><div class="font-display font-extrabold text-4xl grad-text" data-count="45">0</div><div class="text-sm text-[--muted] mt-2">Marques partenaires</div></div>
+        <div><div class="font-display font-extrabold text-4xl grad-text" data-count="99">0</div><div class="text-sm text-[--muted] mt-2">% de commandes livrées à l'heure</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ AVIS ══════════════ -->
+<section id="avis" class="py-24 bg-[#0a0f1c] border-y border-white/5">
+  <div class="max-w-4xl mx-auto px-5 lg:px-8 text-center">
+    <div class="reveal text-cyan-400 font-semibold text-sm tracking-[.2em] uppercase mb-3">Témoignages</div>
+    <h2 class="reveal d1 font-display font-bold text-3xl sm:text-5xl tracking-tight mb-14">Ils nous font <span class="grad-text">confiance</span></h2>
+
+    <div id="testiWrap" class="reveal d2 relative min-h-[280px]">
+      <div class="t-slide active">
+        <div class="card p-10">
+          <div class="text-amber-400 text-lg mb-4">★★★★★</div>
+          <p class="text-lg leading-relaxed mb-6">« Commande reçue en 22 heures, ultra-bemballée. Le MacBook était exactement comme décrit et le support m'a guidé pour la configuration. »</p>
+          <div class="font-display font-bold">Camille Rousseau</div>
+          <div class="text-sm text-[--muted]">Graphiste indépendante — Lyon</div>
+        </div>
+      </div>
+      <div class="t-slide">
+        <div class="card p-10">
+          <div class="text-amber-400 text-lg mb-4">★★★★★</div>
+          <p class="text-lg leading-relaxed mb-6">« Tout notre plateau technique a été équipé via TechNova. Factures propres, garanties solides, équipe réactive : c'est devenu notre fournisseur officiel. »</p>
+          <div class="font-display font-bold">Karim Benali</div>
+          <div class="text-sm text-[--muted]">Directeur IT — Studio Nova, Paris</div>
+        </div>
+      </div>
+      <div class="t-slide">
+        <div class="card p-10">
+          <div class="text-amber-400 text-lg mb-4">★★★★★</div>
+          <p class="text-lg leading-relaxed mb-6">« Le clavier mécanique RGB est une tuerie et le prix cassait tout. Livraison soignée, petit mot manuscrit dans le colis : rare et appréciable. »</p>
+          <div class="font-display font-bold">Léa Moreau</div>
+          <div class="text-sm text-[--muted]">Streamer & créatrice de contenu</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-center gap-2 mt-8" id="testiDots"></div>
+  </div>
+</section>
+
+<!-- ══════════════ NEWSLETTER + CONTACT ══════════════ -->
+<section id="contact" class="py-24 relative overflow-hidden">
+  <div class="orb w-[420px] h-[420px] bg-cyan-500/25 -bottom-32 right-0"></div>
+  <div class="max-w-6xl mx-auto px-5 lg:px-8 relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+      <div class="reveal">
+        <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight mb-5">Restez <span class="grad-text">branché</span></h2>
+        <p class="text-[--muted] leading-relaxed mb-8">Recevez nos offres exclusives, les arrivages et nos guides d'achat directement dans votre boîte mail. Pas de spam, que du bon matériel.</p>
+        <form id="newsForm" class="flex flex-col sm:flex-row gap-3">
+          <input type="email" required placeholder="votre@email.fr" class="field flex-1">
+          <button type="submit" class="btn-primary whitespace-nowrap">S'inscrire ✦</button>
+        </form>
+        <div class="mt-10 space-y-4 text-sm">
+          <div class="flex items-center gap-3 text-[--muted]"><span class="text-cyan-400">📍</span> 12 rue du Digital, 75011 Paris</div>
+          <div class="flex items-center gap-3 text-[--muted]"><span class="text-cyan-400">📞</span> +33 1 84 20 55 66</div>
+          <div class="flex items-center gap-3 text-[--muted]"><span class="text-cyan-400">✉️</span> contact@technova.fr</div>
+        </div>
+      </div>
+      <form id="contactForm" class="reveal d1 card p-8 space-y-4">
+        <h3 class="font-display font-bold text-xl mb-2">Écrivez-nous</h3>
+        <input type="text" required placeholder="Votre nom" class="field">
+        <input type="email" required placeholder="Votre email" class="field">
+        <textarea rows="4" required placeholder="Votre message…" class="field resize-none"></textarea>
+        <button type="submit" class="btn-primary w-full">Envoyer le message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="border-t border-white/5 bg-[#060a12] pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="grid md:grid-cols-4 gap-10 mb-12">
+      <div class="md:col-span-2">
+        <a href="#accueil" class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-violet-600 flex items-center justify-center font-display font-bold text-white">T</div>
+          <div class="font-display font-bold text-xl">Tech<span class="grad-text">Nova</span></div>
+        </a>
+        <p class="text-[--muted] text-sm leading-relaxed max-w-sm">Votre expert en utiles informatiques premium depuis 2018. Qualité certifiée, conseils d'experts et service irréprochable.</p>
+        <div class="flex gap-3 mt-5">
+          <a href="#" aria-label="X" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:border-cyan-400/50 hover:text-cyan-300 transition">𝕏</a>
+          <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:border-cyan-400/50 hover:text-cyan-300 transition">◎</a>
+          <a href="#" aria-label="LinkedIn" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:border-cyan-400/50 hover:text-cyan-300 transition">in</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-display font-bold mb-4">Boutique</h4>
+        <ul class="space-y-2.5 text-sm text-[--muted]">
+          <li><a href="#categories" class="hover:text-cyan-300 transition">Ordinateurs portables</a></li>
+          <li><a href="#categories" class="hover:text-cyan-300 transition">Périphériques</a></li>
+          <li><a href="#categories" class="hover:text-cyan-300 transition">Écrans & Stations</a></li>
+          <li><a href="#categories" class="hover:text-cyan-300 transition">Audio & Stockage</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-display font-bold mb-4">Informations</h4>
+        <ul class="space-y-2.5 text-sm text-[--muted]">
+          <li><a href="#services" class="hover:text-cyan-300 transition">Livraison & retours</a></li>
+          <li><a href="#services" class="hover:text-cyan-300 transition">Garantie</a></li>
+          <li><a href="#contact" class="hover:text-cyan-300 transition">Contact</a></li>
+          <li><a href="#" class="hover:text-cyan-300 transition">Mentions légales</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/5 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-[#5b6579]">
+      <div>© 2026 TechNova — Tous droits réservés.</div>
+      <div>Conçu avec <span class="text-cyan-400">♥</span> en HTML5, CSS3 & JavaScript</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════ PANIER DRAWER ══════════════ -->
+<div id="overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[80]"></div>
+<aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md glass z-[85] border-l border-white/10 flex flex-col">
+  <div class="flex items-center justify-between px-6 py-5 border-b border-white/10">
+    <h3 class="font-display font-bold text-xl">Votre panier 🛒</h3>
+    <button id="closeCart" class="w-10 h-10 rounded-full border border-white/10 hover:border-rose-400/50 hover:text-rose-300 transition" aria-label="Fermer">✕</button>
+  </div>
+  <div id="cartItems" class="flex-1 overflow-y-auto px-6 py-5 space-y-4"></div>
+  <div id="cartEmpty" class="flex-1 flex flex-col items-center justify-center text-center px-8">
+    <div class="text-5xl mb-4">🛍️</div>
+    <p class="text-[--muted]">Votre panier est vide.<br>Ajoutez du matériel qui vous plaît !</p>
+  </div>
+  <div class="border-t border-white/10 px-6 py-5">
+    <div class="flex justify-between mb-4">
+      <span class="text-[--muted]">Total</span>
+      <span id="cartTotal" class="font-display font-bold text-xl grad-text">0,00 €</span>
+    </div>
+    <button id="checkoutBtn" class="btn-primary w-full">Passer commande →</button>
+  </div>
+</aside>
+
+<!-- Toast -->
+<div id="toast" class="glass border border-cyan-400/30 rounded-2xl px-5 py-3.5 flex items-center gap-3 shadow-2xl shadow-cyan-500/20">
+  <div class="w-8 h-8 rounded-full bg-cyan-400/20 flex items-center justify-center text-cyan-300">✓</div>
+  <span id="toastMsg" class="text-sm font-medium">Ajouté au panier</span>
+</div>
+
+<!-- Back to top -->
+<button id="backTop" class="back-top w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-violet-600 text-white text-lg shadow-lg shadow-violet-500/40 hover:scale-110 transition" aria-label="Haut de page">↑</button>
+
+<script>
+/* ═══════════════ DONNÉES PRODUITS ═══════════════ */
+const PRODUCTS = [
+  { id:1, name:"UltraBook Pro 14″", cat:"portables", price:1299, old:1499, badge:"promo", rating:4.9, img:"https://images.pexels.com/photos/10352379/pexels-photo-10352379.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", tag:"M3 · 16 Go · 512 Go SSD" },
+  { id:2, name:"AeroBook 15″", cat:"portables", price:899, old:null, badge:"new", rating:4.7, img:"https://images.pexels.com/photos/129208/pexels-photo-129208.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", tag:"16 Go · 1 To SSD · 15h d'autonomie" },
+  { id:3, name:"Studio Laptop 16″", cat:"portables", price:1749, old:null, badge:null, rating:4.8, img:"https://images.pexels.com/photos/9617649/pexels-photo-9617649.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", tag:"Écran Liquid Retina XDR" },
+  { id:4, name:"Clavier Mécanique RGB K87", cat:"peripheriques", price:89, old:119, badge:"hot", rating:4.8, img:"https://images.pexels.com/photos/32755762/pexels-photo-32755762.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", tag:"Switchs rouges · rétroéclairage RGB" },
+  { id:5, name:"Clavier Tactique Pro", cat:"peripheriques", price:129, old:null, badge:"new", rating:4.6, img:"https://images.pexels.com/photos/28993125/pexels-photo-28993125.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", tag:"Format TKL · sans fil tri-mode" },
+  { id:6, name:"Écran Incurvé 34″ QHD", cat:"ecrans", price:449, old:549, badge:"promo", rating:4.9, img:"https://images.pexels.com/photos/17112932/pexels-photo-17112932.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", tag:"165 Hz · 1 ms · Dallage incurvé" },
+  { id:7, name:"Station Double Écran Studio", cat:"ecrans", price:2199, old:null, badge:null, rating:4.8, img:"https://images.pexels.com/photos/7172650/pexels-photo-7172650.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", tag:"2× 27″ 4K · colorimétrie pro" },
+  { id:8, name:"Casque ANC Whisper", cat:"audio", price:199, old:249, badge:"hot", rating:4.7, img:"https://images.pexels.com/photos/9371408/pexels-photo-9371408.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", tag:"Réduction de bruit adaptative · 40 h" },
+  { id:9, name:"Casque Studio One", cat:"audio", price:299, old:null, badge:"new", rating:4.9, img:"https://images.pexels.com/photos/14212887/pexels-photo-14212887.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", tag:"Audio haute résolution · cuir mémoirement" },
+  { id:10, name:"SSD Portable 1 To", cat:"stockage", price:129, old:159, badge:"promo", rating:4.8, img:"https://images.pexels.com/photos/5335964/pexels-photo-5335964.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", tag:"Jusqu'à 1050 Mo/s · USB-C 3.2 Gen 2" },
+  { id:11, name:"Clé USB Ultra 256 Go", cat:"stockage", price:29, old:null, badge:null, rating:4.5, img:"https://images.pexels.com/photos/4675007/pexels-photo-4675007.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", tag:"Double connecteur USB-C / USB-A" },
+  { id:12, name:"PC Fixe Creator i7", cat:"bureaux", price:1499, old:1699, badge:"hot", rating:4.9, img:"https://images.pexels.com/photos/6804606/pexels-photo-6804606.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", tag:"RTX 4070 · 32 Go DDR5 · 1 To NVMe" },
+];
+
+const euro = n => n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' €';
+
+/* ═══════════════ RENDU PRODUITS ═══════════════ */
+const grid = document.getElementById('productGrid');
+grid.innerHTML = PRODUCTS.map(p => {
+  const badges = { hot:'<span class="badge badge-hot">Populaire</span>', new:'<span class="badge badge-new">Nouveau</span>', promo:'<span class="badge badge-promo">Promo</span>' };
+  return `
+  <article class="card reveal product-item overflow-hidden flex flex-col" data-cat="${p.cat}">
+    <div class="relative overflow-hidden h-52">
+      ${badges[p.badge]||''}
+      <img src="${p.img}" alt="${p.name}" loading="lazy" class="product-img w-full h-full object-cover">
+    </div>
+    <div class="p-5 flex flex-col flex-1">
+      <div class="text-xs text-cyan-400/90 font-semibold mb-1.5 uppercase tracking-wide">${({portables:'Portable',peripheriques:'Périphérique',ecrans:'Écran',audio:'Audio',stockage:'Stockage',bureaux:'Bureau'})[p.cat]}</div>
+      <h3 class="font-display font-bold text-lg leading-snug mb-1">${p.name}</h3>
+      <p class="text-xs text-[--muted] mb-3">${p.tag}</p>
+      <div class="text-amber-400 text-sm mb-4">★ ${p.rating.toFixed(1).replace('.',',')} <span class="text-[--muted] text-xs">· avis vérifiés</span></div>
+      <div class="mt-auto flex items-center justify-between gap-3">
+        <div>
+          ${p.old ? `<span class="text-xs text-[--muted] line-through block">${euro(p.old)}</span>` : ''}
+          <span class="font-display font-bold text-xl grad-text">${euro(p.price)}</span>
+        </div>
+        <button class="add-btn w-11 h-11 shrink-0 rounded-full bg-gradient-to-br from-cyan-400 to-violet-600 text-white text-lg font-bold shadow-lg shadow-violet-500/30 hover:scale-110 active:scale-95 transition" data-id="${p.id}" aria-label="Ajouter au panier">+</button>
+      </div>
+    </div>
+  </article>`;
+}).join('');
+
+/* ═══════════════ FILTRES ═══════════════ */
+const filterBtns = document.querySelectorAll('.filter-btn');
+const items = () => document.querySelectorAll('.product-item');
+function applyFilter(cat){
+  filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === cat));
+  let n = 0;
+  items().forEach(el => {
+    const show = cat === 'tous' || el.dataset.cat === cat;
+    el.classList.toggle('product-hide', !show);
+    if (show){ n++; el.classList.remove('visible'); requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('visible'))); }
+  });
+  document.getElementById('emptyMsg').classList.toggle('hidden', n > 0);
+}
+filterBtns.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
+document.querySelectorAll('.cat-card').forEach(c =>
+  c.addEventListener('click', e => { e.preventDefault(); applyFilter(c.dataset.catLink);
+    document.getElementById('boutique').scrollIntoView({behavior:'smooth'}); })
+);
+
+/* ═══════════════ PANIER ═══════════════ */
+let cart = [];
+const cartDrawer = document.getElementById('cartDrawer'),
+      overlay    = document.getElementById('overlay'),
+      cartItems  = document.getElementById('cartItems'),
+      cartEmpty  = document.getElementById('cartEmpty'),
+      cartCount  = document.getElementById('cartCount'),
+      cartTotal  = document.getElementById('cartTotal');
+
+function openCart(o){ cartDrawer.classList.toggle('open',o); overlay.classList.toggle('show',o); document.body.style.overflow = o ? 'hidden' : ''; }
+document.getElementById('cartBtn').onclick = () => openCart(true);
+document.getElementById('closeCart').onclick = () => openCart(false);
+overlay.onclick = () => openCart(false);
+
+function renderCart(){
+  const count = cart.reduce((s,i)=>s+i.qty,0);
+  cartCount.textContent = count;
+  cartCount.classList.remove('pop'); void cartCount.offsetWidth; cartCount.classList.add('pop');
+  const total = cart.reduce((s,i)=>s+i.qty*i.price,0);
+  cartTotal.textContent = euro(total);
+  cartEmpty.style.display = cart.length ? 'none' : 'flex';
+  cartItems.innerHTML = cart.map(i => `
+    <div class="card cart-item p-3.5 flex gap-3.5">
+      <img src="${i.img}" class="w-16 h-16 rounded-xl object-cover" alt="">
+      <div class="flex-1 min-w-0">
+        <div class="font-semibold text-sm truncate">${i.name}</div>
+        <div class="text-cyan-300 text-sm font-bold mt-0.5">${euro(i.price)}</div>
+        <div class="flex items-center gap-2 mt-2">
+          <button class="qty w-7 h-7 rounded-lg border border-white/15 hover:border-cyan-400/60 transition" data-id="${i.id}" data-d="-1">−</button>
+          <span class="text-sm font-bold w-5 text-center">${i.qty}</span>
+          <button class="qty w-7 h-7 rounded-lg border border-white/15 hover:border-cyan-400/60 transition" data-id="${i.id}" data-d="1">+</button>
+        </div>
+      </div>
+      <button class="rm self-start text-[--muted] hover:text-rose-400 transition" data-id="${i.id}" aria-label="Retirer">🗑</button>
+    </div>`).join('');
+  cartItems.querySelectorAll('.qty').forEach(b => b.onclick = () => {
+    const it = cart.find(x=>x.id==b.dataset.id);
+    it.qty += +b.dataset.d; if(it.qty<1) cart = cart.filter(x=>x!==it);
+    renderCart();
+  });
+  cartItems.querySelectorAll('.rm').forEach(b => b.onclick = () => { cart = cart.filter(x=>x.id!=b.dataset.id); renderCart(); });
+}
+
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show'); clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.add-btn');
+  if(!btn) return;
+  const p = PRODUCTS.find(x=>x.id == btn.dataset.id);
+  const found = cart.find(x=>x.id===p.id);
+  found ? found.qty++ : cart.push({...p, qty:1});
+  renderCart();
+  toast(`« ${p.name} » ajouté au panier ✓`);
+});
+
+document.getElementById('checkoutBtn').onclick = () => {
+  if(!cart.length) return toast('Votre panier est vide 🛒');
+  toast('Commande confirmée ! Merci pour votre achat 🎉');
+  cart = []; renderCart(); openCart(false);
+};
+renderCart();
+
+/* ═══════════════ HEADER / BURGER / BACK-TO-TOP ═══════════════ */
+const header = document.getElementById('header'), backTop = document.getElementById('backTop');
+addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', scrollY > 40);
+  backTop.classList.toggle('show', scrollY > 600);
+});
+backTop.onclick = () => scrollTo({top:0, behavior:'smooth'});
+
+const burger = document.getElementById('burger'), mobileMenu = document.getElementById('mobileMenu');
+burger.onclick = () => mobileMenu.classList.toggle('hidden');
+document.querySelectorAll('.mobile-link').forEach(l => l.onclick = () => mobileMenu.classList.add('hidden'));
+
+/* ═══════════════ REVEAL AU SCROLL + COMPTEURS ═══════════════ */
+const io = new IntersectionObserver(entries => entries.forEach(en => {
+  if(en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target); }
+}), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const ioCount = new IntersectionObserver(entries => entries.forEach(en => {
+  if(!en.isIntersecting) return;
+  const el = en.target, target = +el.dataset.count, dur = 1600, t0 = performance.now();
+  (function tick(t){
+    const k = Math.min((t - t0)/dur, 1), ease = 1 - Math.pow(1-k, 3);
+    el.textContent = Math.round(target * ease).toLocaleString('fr-FR');
+    if(k < 1) requestAnimationFrame(tick);
+  })(t0);
+  ioCount.unobserve(el);
+}), {threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el => ioCount.observe(el));
+
+/* ═══════════════ SLIDER TÉMOIGNAGES ═══════════════ */
+const slides = document.querySelectorAll('.t-slide'), dotsWrap = document.getElementById('testiDots');
+slides.forEach((_,i) => {
+  const d = document.createElement('button');
+  d.className = 't-dot' + (i===0?' active':'');
+  d.setAttribute('aria-label','Témoignage '+(i+1));
+  d.onclick = () => setSlide(i);
+  dotsWrap.appendChild(d);
+});
+let cur = 0, autoT;
+function setSlide(i){
+  cur = i;
+  slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  dotsWrap.querySelectorAll('.t-dot').forEach((d,k)=>d.classList.toggle('active',k===i));
+  clearInterval(autoT); autoT = setInterval(()=>setSlide((cur+1)%slides.length), 5200);
+}
+autoT = setInterval(()=>setSlide((cur+1)%slides.length), 5200);
+
+/* ═══════════════ FORMULAIRES ═══════════════ */
+document.getElementById('newsForm').onsubmit = e => { e.preventDefault(); toast('Merci ! Inscription confirmée ✦'); e.target.reset(); };
+document.getElementById('contactForm').onsubmit = e => { e.preventDefault(); toast('Message envoyé, nous répondons sous 24h 💬'); e.target.reset(); };
+</script>
+</body>
+</html>
